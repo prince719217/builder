@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designing Dreams, Automatically | AI Architect</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Add this to your head section -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-drafting-compass"></i>
+                <span>Constructor.AI</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#how-it-works">How It Works</a></li>
+                <li><a href="#generate" class="nav-cta">Generate Plan</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1>Designing Dreams, <span class="highlight">Automatically</span></h1>
+                <p>Get 4 AI-optimized floor plans instantly. Choose your favorite and get it verified by professional architects.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="scrollToSection('generate')">Generate Your Plans</button>
+                    <button class="btn-secondary" onclick="scrollToSection('how-it-works')">How It Works</button>
+                </div>
+            </div>
+            <!-- In the Hero Section - Replace the current floor-plan-preview -->
+<div class="hero-visual">
+    <div class="floor-plan-preview">
+        <div class="suggestion-images" id="suggestionImages">
+            <div class="suggestion-item">
+                <img src="deletePic_1.png" alt="Modern Plan Suggestion" class="suggestion-img">
+                <p>Modern Layout</p>
+            </div>
+            <div class="suggestion-item">
+                <img src="deletePic_2.png" alt="Compact Plan Suggestion" class="suggestion-img">
+                <p>Compact Design</p>
+            </div>
+            <div class="suggestion-item">
+                <img src="deletePic_3.png" alt="Luxury Plan Suggestion" class="suggestion-img">
+                <p>Luxury Villa</p>
+            </div>
+            <div class="suggestion-item">
+                <img src="deletePic_4.png" alt="Traditional Plan Suggestion" class="suggestion-img">
+                <p>Traditional Home</p>
+            </div>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2>Why Choose AI Architect?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-copy"></i>
+                    <h3>4 Plan Options</h3>
+                    <p>Get multiple optimized layouts to choose from</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-cube"></i>
+                    <h3>3D Visualization</h3>
+                    <p>View each plan in immersive 3D before deciding</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Architect Verified</h3>
+                    <p>Get your chosen plan professionally verified</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Save 80% Cost</h3>
+                    <p>Professional designs at a fraction of the cost</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plan Generator Section -->
+    <section id="generate" class="generator">
+        <div class="container">
+            <h2>Generate Your Floor Plans</h2>
+            <div class="generator-container">
+                <div class="input-section">
+                    <!-- Room Requirements Section -->
+                    <div class="form-group">
+                        <label>Room Requirements</label>
+                        <div class="room-selection-container">
+                            <!-- Essential Rooms -->
+                            <div class="room-category">
+                                <h4>Essential Rooms</h4>
+                                <div class="room-grid">
+                                    <!-- Living Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-couch"></i>
+                                            <span>Living Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('livingRoom')">-</button>
+                                            <input type="number" id="livingRoom" value="1" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('livingRoom')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Kitchen -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-utensils"></i>
+                                            <span>Kitchen</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('kitchen')">-</button>
+                                            <input type="number" id="kitchen" value="1" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('kitchen')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Master Bedroom -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-bed"></i>
+                                            <span>Master Bedroom</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('masterBedroom')">-</button>
+                                            <input type="number" id="masterBedroom" value="1" min="0" max="1" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('masterBedroom')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Additional Bedrooms -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-bed"></i>
+                                            <span>Bedrooms</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('bedrooms')">-</button>
+                                            <input type="number" id="bedrooms" value="2" min="0" max="6" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('bedrooms')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bathrooms -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-bath"></i>
+                                            <span>Bathrooms</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('bathrooms')">-</button>
+                                            <input type="number" id="bathrooms" value="2" min="0" max="5" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('bathrooms')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dining Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-utensils"></i>
+                                            <span>Dining Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('diningRoom')">-</button>
+                                            <input type="number" id="diningRoom" value="1" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('diningRoom')">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Additional Rooms Toggle Button -->
+                            <div class="additional-rooms-toggle">
+                                <button type="button" class="toggle-btn" onclick="toggleAdditionalRooms()">
+                                    <i class="fas fa-plus"></i>
+                                    Show Additional Rooms
+                                </button>
+                            </div>
+
+                            <!-- Additional Rooms (Initially Hidden) -->
+                            <div class="room-category additional-rooms" id="additionalRooms" style="display: none;">
+                                <h4>Additional Rooms</h4>
+                                <div class="room-grid">
+                                    <!-- Home Office -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-laptop"></i>
+                                            <span>Home Office</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('homeOffice')">-</button>
+                                            <input type="number" id="homeOffice" value="0" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('homeOffice')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Pooja Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-om"></i>
+                                            <span>Pooja Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('poojaRoom')">-</button>
+                                            <input type="number" id="poojaRoom" value="0" min="0" max="1" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('poojaRoom')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Store Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-box"></i>
+                                            <span>Store Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('storeRoom')">-</button>
+                                            <input type="number" id="storeRoom" value="0" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('storeRoom')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Balcony -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-seedling"></i>
+                                            <span>Balcony</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('balcony')">-</button>
+                                            <input type="number" id="balcony" value="0" min="0" max="4" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('balcony')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Utility Area -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-tools"></i>
+                                            <span>Utility Area</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('utilityArea')">-</button>
+                                            <input type="number" id="utilityArea" value="0" min="0" max="1" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('utilityArea')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Parking -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-car"></i>
+                                            <span>Parking</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('parking')">-</button>
+                                            <input type="number" id="parking" value="0" min="0" max="3" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('parking')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Walk-in Closet -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-tshirt"></i>
+                                            <span>Walk-in Closet</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('walkinCloset')">-</button>
+                                            <input type="number" id="walkinCloset" value="0" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('walkinCloset')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Entertainment Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-tv"></i>
+                                            <span>Entertainment Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('entertainmentRoom')">-</button>
+                                            <input type="number" id="entertainmentRoom" value="0" min="0" max="1" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('entertainmentRoom')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Guest Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-user-friends"></i>
+                                            <span>Guest Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('guestRoom')">-</button>
+                                            <input type="number" id="guestRoom" value="0" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('guestRoom')">+</button>
+                                        </div>
+                                    </div>
+
+                                    <!-- Study Room -->
+                                    <div class="room-item">
+                                        <div class="room-info">
+                                            <i class="fas fa-book"></i>
+                                            <span>Study Room</span>
+                                        </div>
+                                        <div class="room-controls">
+                                            <button type="button" class="quantity-btn" onclick="decreaseQuantity('studyRoom')">-</button>
+                                            <input type="number" id="studyRoom" value="0" min="0" max="2" readonly>
+                                            <button type="button" class="quantity-btn" onclick="increaseQuantity('studyRoom')">+</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Unit Selection Section -->
+                    <div class="form-group">
+                        <label for="unitType">Measurement Unit</label>
+                        <select id="unitType" onchange="changeMeasurementUnit()">
+                            <option value="feet" selected>Feet (ft)</option>
+                            <option value="meter">Meter (m)</option>
+                            <option value="yard">Yard (yd)</option>
+                            <option value="centimeter">Centimeter (cm)</option>
+                            <option value="inch">Inch (in)</option>
+                        </select>
+                    </div>
+
+                    <!-- Plot Dimensions with Unit Labels -->
+                    <div class="dimensions-container">
+                        <div class="form-group">
+                            <label for="plotLength">Plot Length <span id="lengthUnit">(ft)</span></label>
+                            <input type="number" id="plotLength" placeholder="e.g., 50" min="10" max="500" value="50">
+                        </div>
+                        <div class="form-group">
+                            <label for="plotWidth">Plot Width <span id="widthUnit">(ft)</span></label>
+                            <input type="number" id="plotWidth" placeholder="e.g., 30" min="10" max="500" value="30">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="vastuCompliance">Vastu Compliance</label>
+                        <select id="vastuCompliance">
+                            <option value="none">Not Required</option>
+                            <option value="basic" selected>Basic Vastu</option>
+                            <option value="strict">Strict Vastu</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-primary generate-btn" onclick="generateMultiplePlans()">
+                        <i class="fas fa-bolt"></i>
+                        Generate Floor Plans
+                    </button>
+                </div>
+
+                <div class="output-section">
+                    <div class="output-placeholder" id="outputPlaceholder">
+                        <i class="fas fa-home"></i>
+                        <p>Your 4 floor plan options will appear here</p>
+                    </div>
+                    
+                    <!-- Multiple Plans Selection Section -->
+                    <!-- Multiple Plans Selection Section -->
+<div class="multiple-plans-container" id="multiplePlansContainer" style="display: none;">
+    <h3>Choose From Our Premium Floor Plans</h3>
+    <div class="plans-grid" id="plansGrid">
+        <!-- Plan 1 -->
+        <div class="plan-option-card" data-plan="1">
+            <div class="plan-preview">
+                <div class="plan-image-container">
+                    <img src="deletePic_1.png" alt="Modern Elegance Plan" class="plan-image">
+                    <div class="plan-overlay">
+                        <button class="preview-3d-btn" onclick="preview3D(1)">
+                            <i class="fas fa-cube"></i> 3D Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <h4>Modern Elegance</h4>
+            <p>Open concept with spacious living areas</p>
+            <ul class="plan-features">
+                <li><i class="fas fa-check"></i>3 Bedrooms</li>
+                <li><i class="fas fa-check"></i>2 Bathrooms</li>
+                <li><i class="fas fa-check"></i>Open Kitchen</li>
+                <li><i class="fas fa-check"></i>Balcony</li>
+            </ul>
+            <button class="select-plan-btn" onclick="selectPlan(1)">
+                Select This Plan
+            </button>
+        </div>
+
+        <!-- Plan 2 -->
+        <div class="plan-option-card" data-plan="2">
+            <div class="plan-preview">
+                <div class="plan-image-container">
+                    <img src="deletePic_2.png" alt="Compact Smart Plan" class="plan-image">
+                    <div class="plan-overlay">
+                        <button class="preview-3d-btn" onclick="preview3D(2)">
+                            <i class="fas fa-cube"></i> 3D Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <h4>Compact Smart</h4>
+            <p>Efficient space utilization</p>
+            <ul class="plan-features">
+                <li><i class="fas fa-check"></i>2 Bedrooms</li>
+                <li><i class="fas fa-check"></i>1 Bathroom</li>
+                <li><i class="fas fa-check"></i>Smart Storage</li>
+                <li><i class="fas fa-check"></i>Home Office</li>
+            </ul>
+            <button class="select-plan-btn" onclick="selectPlan(2)">
+                Select This Plan
+            </button>
+        </div>
+
+        <!-- Plan 3 -->
+        <div class="plan-option-card" data-plan="3">
+            <div class="plan-preview">
+                <div class="plan-image-container">
+                    <img src="deletePic_3.png" alt="Luxury Villa Plan" class="plan-image">
+                    <div class="plan-overlay">
+                        <button class="preview-3d-btn" onclick="preview3D(3)">
+                            <i class="fas fa-cube"></i> 3D Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <h4>Luxury Villa</h4>
+            <p>Spacious design with premium features</p>
+            <ul class="plan-features">
+                <li><i class="fas fa-check"></i>4 Bedrooms</li>
+                <li><i class="fas fa-check"></i>3 Bathrooms</li>
+                <li><i class="fas fa-check"></i>Entertainment Room</li>
+                <li><i class="fas fa-check"></i>Garden</li>
+            </ul>
+            <button class="select-plan-btn" onclick="selectPlan(3)">
+                Select This Plan
+            </button>
+        </div>
+
+        <!-- Plan 4 -->
+        <div class="plan-option-card" data-plan="4">
+            <div class="plan-preview">
+                <div class="plan-image-container">
+                    <img src="deletePic_4.png" alt="Traditional Comfort Plan" class="plan-image">
+                    <div class="plan-overlay">
+                        <button class="preview-3d-btn" onclick="preview3D(4)">
+                            <i class="fas fa-cube"></i> 3D Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <h4>Traditional Comfort</h4>
+            <p>Classic design with modern amenities</p>
+            <ul class="plan-features">
+                <li><i class="fas fa-check"></i>3 Bedrooms</li>
+                <li><i class="fas fa-check"></i>2 Bathrooms</li>
+                <li><i class="fas fa-check"></i>Pooja Room</li>
+                <li><i class="fas fa-check"></i>Store Room</li>
+            </ul>
+            <button class="select-plan-btn" onclick="selectPlan(4)">
+                Select This Plan
+            </button>
+        </div>
+    </div>
+</div>
+                    <!-- Selected Plan Details -->
+                    <div class="selected-plan-container" id="selectedPlanContainer" style="display: none;">
+                        <div class="plan-header">
+                            <h3 id="selectedPlanTitle">Selected Plan</h3>
+                            <div class="plan-actions">
+                                <button class="btn-secondary" onclick="showPlanSelection()">
+                                    <i class="fas fa-arrow-left"></i> Back to Plans
+                                </button>
+                                <button class="btn-primary verify-btn" onclick="verifyWithArchitect()">
+                                    <i class="fas fa-user-tie"></i> Get Architect Verification
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="plan-view-controls">
+                            <button class="view-btn active" onclick="switchPlanView('2d')">2D View</button>
+                            <button class="view-btn" onclick="switchPlanView('3d')">3D View</button>
+                            <button class="download-btn" onclick="downloadPlan()">
+                                <i class="fas fa-download"></i> Download
+                            </button>
+                        </div>
+                        
+                        <div class="plan-display" id="planDisplay">
+                            <!-- Selected plan will be displayed here -->
+                        </div>
+
+                        <!-- Architect Verification Badge -->
+                        <div class="verification-badge" id="verificationBadge" style="display: none;">
+                            <div class="badge-content">
+                                <i class="fas fa-certificate"></i>
+                                <div class="badge-text">
+                                    <h4>Verified by Professional Architect</h4>
+                                    <p>This plan has been reviewed and approved by our certified architect team</p>
+                                    <span class="verification-date">Verified on <span id="verificationDate"></span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Add this after your selected plan container -->
+<!-- Detailed Plan View Modal -->
+<div class="detailed-plan-modal" id="detailedPlanModal" style="display: none;">
+    <div class="modal-content">
+        <button class="close-modal" onclick="closeDetailedPlan()">
+            <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="detailed-plan-header">
+            <h2 id="detailedPlanTitle">Plan Details</h2>
+            <div class="plan-actions">
+                <button class="btn-primary" onclick="downloadDetailedPlan()">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+                <button class="btn-secondary" onclick="closeDetailedPlan()">
+                    Close
+                </button>
+            </div>
+        </div>
+        
+        <div class="detailed-plan-content" id="detailedPlanContent">
+            <!-- Plan content will be loaded here -->
+        </div>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Enter Requirements</h3>
+                    <p>Input your plot size and room requirements</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get 4 AI Plans</h3>
+                    <p>Receive multiple optimized layout options</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Choose & Customize</h3>
+                    <p>Select your favorite and view in 2D/3D</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Architect Verify</h3>
+                    <p>Get your chosen plan professionally verified</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <i class="fas fa-drafting-compass"></i>
+                    <span>AI Architect</span>
+                </div>
+                <p>Designing Dreams, Automatically</p>
+                <p class="footer-info">Mini Project Id: 24MPJAID11 | Department of Computer Science & Engineering(AI)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
